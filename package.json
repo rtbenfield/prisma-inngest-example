@@ -1,0 +1,29 @@
+{
+  "name": "prisma-inngest-example",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "generate:embeddings": "bun run scripts/generate-embeddings.ts",
+    "compute:deploy": "npx @prisma/cli@latest app deploy"
+  },
+  "dependencies": {
+    "@prisma/management-api-sdk": "^1.47.0",
+    "hono": "^4.6.0",
+    "inngest": "^4.11.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.0.0",
+    "@prisma/compute-sdk": "^0.32.0",
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.8.0"
+  },
+  "trustedDependencies": [
+    "onnxruntime-node",
+    "protobufjs"
+  ]
+}
