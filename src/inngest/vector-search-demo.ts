@@ -7,7 +7,7 @@ import {
   findDatabaseByName,
   waitUntilReady,
 } from "../lib/prisma-management";
-import { searchSimilar, seedDocuments, setupSchema } from "../lib/vector-store";
+import { applyMigrations, searchSimilar, seedDocuments } from "../lib/vector-store";
 import { inngest, VECTOR_SEARCH_EVENT, type VectorSearchRequested } from "./client";
 
 /**
@@ -35,7 +35,7 @@ export const vectorSearchDemo = inngest.createFunction(
       return { id: database.id, name, connectionString };
     });
 
-    await step.run("setup-schema", () => setupSchema(db.connectionString, dataset.dimensions));
+    await step.run("apply-migrations", () => applyMigrations(db.connectionString));
 
     const seeded = await step.run("seed-embeddings", () =>
       seedDocuments(db.connectionString, dataset.documents),

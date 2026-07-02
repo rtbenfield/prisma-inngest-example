@@ -9,17 +9,24 @@
     "start": "bun run src/index.ts",
     "typecheck": "tsc --noEmit",
     "generate:embeddings": "bun run scripts/generate-embeddings.ts",
-    "compute:deploy": "npx @prisma/cli@latest app deploy"
+    "build:compute": "rm -rf dist && bun build src/index.ts --outdir dist --target bun --sourcemap=external && cp -R migrations dist/migrations",
+    "compute:deploy": "npx @prisma/cli@latest app deploy",
+    "contract:emit": "prisma-next contract emit"
   },
   "dependencies": {
+    "@prisma-next/extension-pgvector": "^0.14.0",
+    "@prisma-next/postgres": "^0.14.0",
     "@prisma/management-api-sdk": "^1.47.0",
+    "dotenv": "^17.4.2",
     "hono": "^4.6.0",
     "inngest": "^4.11.0"
   },
   "devDependencies": {
     "@huggingface/transformers": "^3.0.0",
+    "prisma-next": "^0.14.0",
     "@prisma/compute-sdk": "^0.32.0",
     "@types/bun": "^1.2.0",
+    "@types/node": "^26.1.0",
     "typescript": "^5.8.0"
   },
   "trustedDependencies": [
